@@ -2,7 +2,7 @@
 
 The opposite of the PHP image: nothing is baked in except
 [mise](https://mise.jdx.dev), which provisions whatever the project pins. Meant
-for deploy jobs and projects that need tools such as aws-cli, helm or kubectl.
+for jobs whose tools no other image ships.
 
 | Tags     | Contents        |
 | -------- | --------------- |
@@ -13,20 +13,18 @@ for deploy jobs and projects that need tools such as aws-cli, helm or kubectl.
 Put a `mise.toml` in the repo and install it in the job:
 
 ```yaml
-deploy:
+test:
   image: keepsuit/gitlab-ci-auto
   script:
     - mise install
-    - helm upgrade --install myapp ./chart
+    - go test ./...
 ```
 
 ```toml
 # mise.toml
 [tools]
-node = "24"
-kubectl = "latest"
-helm = "latest"
-"aws-cli" = "latest"
+go = "1.25"
+golangci-lint = "latest"
 ```
 
 `mise install` puts shims in `~/.local/share/mise/shims`, which is already on
