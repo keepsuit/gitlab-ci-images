@@ -6,7 +6,7 @@ Docker images for GitLab CI jobs (testing, asset building, deploys).
 
 | Image                                              | Tags                                | For                                                                        |
 | -------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------- |
-| [`keepsuit/gitlab-ci-php`](images/php/README.md)   | `8.5`, `8.4`, `8.3` (+ `-browsers`) | PHP / Laravel test and asset jobs. Everything baked in.                    |
+| [`keepsuit/gitlab-ci-php`](images/php/README.md)   | `8.6`, `8.5`, `8.4`, `8.3` (+ `-browsers`) | PHP / Laravel test and asset jobs. Everything baked in.                    |
 | [`keepsuit/gitlab-ci-node`](images/node/README.md) | `24`, `26`                          | Node projects. Node and nub are ready at process start.                    |
 | [`keepsuit/gitlab-ci-auto`](images/auto/README.md) | `latest`                            | Jobs whose tools no other image ships, provisioned by mise.               |
 | [`keepsuit/gitlab-ci-deploy`](images/deploy/README.md) | `latest` | Deploy jobs: kubectl, helm, yq and the Sentry CLI baked in. |
