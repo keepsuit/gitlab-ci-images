@@ -47,9 +47,13 @@ RUN curl -fsSLo /usr/local/bin/yq "https://github.com/mikefarah/yq/releases/down
     && chmod +x /usr/local/bin/yq \
     && yq --version
 
-# No checksums are published for sentry releases.
+# Sentry publishes checksums in its release registry, not on the GitHub release.
 RUN case "${TARGETARCH}" in amd64) arch=x64 ;; *) arch="${TARGETARCH}" ;; esac \
-    && curl -fsSLo /usr/local/bin/sentry "https://github.com/getsentry/toolkit/releases/download/cli@${SENTRY_VERSION}/sentry-linux-${arch}" \
+    && asset="sentry-linux-${arch}.gz" \
+    && curl -fsSLo "/tmp/${asset}" "https://github.com/getsentry/toolkit/releases/download/cli@${SENTRY_VERSION}/${asset}" \
+    && echo "$(curl -fsSL "https://release-registry.services.sentry.io/apps/sentry/${SENTRY_VERSION}" | jq -r --arg f "${asset}" '.files[$f].checksums["sha256-hex"]')  /tmp/${asset}" | sha256sum -c - \
+    && gunzip -c "/tmp/${asset}" > /usr/local/bin/sentry \
+    && rm "/tmp/${asset}" \
     && chmod +x /usr/local/bin/sentry \
     && sentry --version
 
