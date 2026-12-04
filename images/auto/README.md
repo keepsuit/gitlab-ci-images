@@ -2,7 +2,8 @@
 
 The opposite of the PHP image: nothing is baked in except
 [mise](https://mise.jdx.dev), which provisions whatever the project pins. Meant
-for deploy jobs and projects that need tools such as aws-cli, helm or kubectl.
+for jobs that need tools no other image ships, such as aws-cli. Plain helm/kubectl
+deploys belong on [`keepsuit/gitlab-ci-deploy`](../deploy/README.md).
 
 | Tags     | Contents        |
 | -------- | --------------- |
