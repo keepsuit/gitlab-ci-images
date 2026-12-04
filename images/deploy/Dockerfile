@@ -10,7 +10,7 @@ ARG TARGETARCH
 ARG KUBECTL_VERSION=1.37.3
 ARG HELM_VERSION=4.3.2
 ARG YQ_VERSION=4.54.3
-ARG SENTRY_VERSION=0.45.0
+ARG SENTRY_VERSION=4.0.1
 
 # libatomic1 is required by the sentry binary.
 RUN apt-get update \
@@ -49,7 +49,7 @@ RUN curl -fsSLo /usr/local/bin/yq "https://github.com/mikefarah/yq/releases/down
 
 # No checksums are published for sentry releases.
 RUN case "${TARGETARCH}" in amd64) arch=x64 ;; *) arch="${TARGETARCH}" ;; esac \
-    && curl -fsSLo /usr/local/bin/sentry "https://github.com/getsentry/cli/releases/download/${SENTRY_VERSION}/sentry-linux-${arch}" \
+    && curl -fsSLo /usr/local/bin/sentry "https://github.com/getsentry/toolkit/releases/download/cli@${SENTRY_VERSION}/sentry-linux-${arch}" \
     && chmod +x /usr/local/bin/sentry \
     && sentry --version
 

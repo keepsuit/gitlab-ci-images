@@ -38,12 +38,13 @@ pinned version):
 | `sentry-cli releases finalize $VERSION`             | `sentry release finalize $VERSION`               |
 | `sentry-cli releases deploys $VERSION new -e prod`  | `sentry release deploy $VERSION prod`            |
 | `sentry-cli sourcemaps upload ./dist ./other`       | `sentry sourcemap upload ./dist` (one directory) |
+| `--wait-for 600`                                    | `--wait=600`                                     |
 | `--allow-failure`                                   | `... \|\| true`                                  |
 
-`sourcemap upload` fails when it finds no JS + sourcemap pairs; pass
-`--allow-empty` for directories that may legitimately be empty. The
-[migration guide](https://cli.sentry.dev/migrating-from-v3/) follows the latest
-release, so check `sentry <command> --help` in the image when it disagrees.
+In CI, `sourcemap upload` waits for server processing by default (up to 300
+seconds); pass `--no-wait` to skip it. It also fails when it finds no JS +
+sourcemap pairs; pass `--allow-empty` for directories that may legitimately be
+empty. Full list: [migrating from v3](https://cli.sentry.dev/migrating-from-v3/).
 
 ## Updating tools
 
@@ -63,4 +64,4 @@ docker build -t gitlab-ci-deploy:local images/deploy
 | `KUBECTL_VERSION` | `1.37.3` |
 | `HELM_VERSION`    | `4.3.2`  |
 | `YQ_VERSION`      | `4.54.3` |
-| `SENTRY_VERSION`  | `0.45.0` |
+| `SENTRY_VERSION`  | `4.0.1`  |
